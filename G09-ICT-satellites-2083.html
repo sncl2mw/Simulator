@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Satellites, Orbits &amp; Global Positioning — Grade 9 ICT Interactive Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e5b769;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.4rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.55rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-family: var(--font-body);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+    p strong, li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Nocturne Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons & Controls */
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-secondary.is-active {
+      background-color: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-sky.is-active {
+      background-color: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .btn-mint.is-active {
+      background-color: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--on-surface);
+      max-width: 64ch;
+      line-height: 1.58;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.35rem + 0.8vw, 2.1rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .stat-tile-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-intro-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Orbit Tracker Workbench */
+    .orbit-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .canvas-well {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-sm);
+      min-height: 460px;
+    }
+
+    .canvas-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .sim-canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display: block;
+      border-radius: var(--rounded);
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    .dot-leo { background-color: var(--data-3); }
+    .dot-meo { background-color: var(--data-2); }
+    .dot-geo { background-color: var(--data-1); }
+    .dot-sat { background-color: var(--data-4); }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    input[type="number"], select {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .telemetry-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .telemetry-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Altitude vs Period Curve */
+    .curve-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .curve-svg {
+      width: 100%;
+      height: auto;
+      min-height: 210px;
+      display: block;
+    }
+
+    /* Uplink & Downlink Schematic */
+    .signal-workbench {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .signal-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .signal-diagram-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .signal-svg {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      display: block;
+    }
+
+    .stage-card-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .stage-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .stage-btn.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    /* GPS Trilateration Simulator */
+    .gps-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .sat-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .sat-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .sat-toggle-btn.is-on {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Milestones & NepaliSat-1 */
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .milestone-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .cubesat-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .pass-simulator {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Study Notes & Exam Cheat Sheet */
+    .study-notes-section {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .notes-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .notes-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .notes-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .definitions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .note-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+
+    .note-card.is-copied-notebook {
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    .note-card-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .note-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    .notebook-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .notebook-check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .formula-expr {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Exam Quiz */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline status toast */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .preset-grid, .telemetry-grid, .sat-toggle-grid {
+        grid-template-columns: 1fr;
+      }
+      .cubesat-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .section-intro-row,
+      .orbit-workbench,
+      .curve-panel,
+      .signal-diagram-wrap,
+      .gps-workbench,
+      .pass-simulator {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .study-notes-section {
+        padding: var(--space-md);
+      }
+      .canvas-well {
+        min-height: 360px;
+      }
+      .sim-canvas {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div class="hero-top-meta">
+        <span class="badge badge-brass">Grade 9 ICT · Telecommunication &amp; Internet</span>
+        <span class="coord-label">Earth Radius R<sub>E</sub> = 6,371 km · c = 3.00 × 10<sup>8</sup> m/s</span>
+      </div>
+
+      <div>
+        <h1>Satellites, Orbits &amp; <em>Global Positioning</em></h1>
+        <p class="deck-brass">Orbital Altitude Mechanics, Microwave Uplink–Downlink Signals &amp; GPS Trilateration Lab</p>
+      </div>
+
+      <p class="hero-lede">
+        An artificial Earth satellite stays suspended above our planet by balancing forward velocity against Earth’s gravity. How high it flies determines everything—how fast it orbits, how much of Earth it sees, how long a microwave signal takes to arrive, and whether it maps Nepal for eight minutes a pass or hovers fixed above the equator.
+      </p>
+
+      <nav class="jump-nav" aria-label="Section navigation">
+        <a class="jump-link" href="#orbit-tracker">1. Live Orbit Tracker</a>
+        <a class="jump-link" href="#signal-link">2. Uplink &amp; Downlink Lab</a>
+        <a class="jump-link" href="#gps-simulator">3. GPS Trilateration</a>
+        <a class="jump-link" href="#milestones">4. Sputnik-1 &amp; NepaliSat-1</a>
+        <a class="jump-link" href="#study-notes">5. Study Notes &amp; Cheat Sheet</a>
+        <a class="jump-link" href="#exam-quiz">6. Exam Practice Quiz</a>
+      </nav>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <span class="coord-label">LEO · Low Earth Orbit</span>
+          <div class="stat-tile-value">180 – 2,000 km</div>
+          <span class="stat-tile-note">Fast ~90 min orbits · NepaliSat-1 (400 km) &amp; ISS</span>
+        </div>
+        <div class="stat-tile">
+          <span class="coord-label">MEO · Medium Earth Orbit</span>
+          <div class="stat-tile-value">2,000 – 35,786 km</div>
+          <span class="stat-tile-note">12-hour GPS constellation at 20,200 km (24 satellites)</span>
+        </div>
+        <div class="stat-tile">
+          <span class="coord-label">GEO · Geostationary Orbit</span>
+          <div class="stat-tile-value">35,786 km</div>
+          <span class="stat-tile-note">24-hour match above equator · Weather &amp; DTH TV</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: ORBITAL HEIGHT CLASSIFICATIONS & LIVE TRACKER -->
+    <section id="orbit-tracker" class="section-block">
+      <div class="section-header">
+        <span class="coord-label">01 · Orbital Height Classifications</span>
+        <h2>Altitude Governs Speed, Revolution Period &amp; Earth Coverage</h2>
+      </div>
+
+      <div class="section-intro-row">
+        <p>
+          <strong>Gravity weakens with distance.</strong> Close to Earth in <strong>Low Earth Orbit (LEO, 180–2,000 km)</strong>, a satellite must race at roughly <strong>7.7 km/s</strong> to keep from falling, completing a full loop in about <strong>90 minutes</strong>. Climb to <strong>Medium Earth Orbit (MEO, 2,000–35,786 km)</strong> or <strong>Geostationary Orbit (GEO, 35,786 km)</strong> above the equator, and orbital speed slows down while the revolution period stretches to 12 hours or an exact 24-hour Earth day.
+        </p>
+        <div class="panel-low">
+          <span class="coord-label">Try This Experiment</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Load <strong>NepaliSat-1 (400 km)</strong>, then switch to <strong>Geostationary TV (35,786 km)</strong>. Watch how the LEO satellite whips around the rotating Earth while the GEO satellite stays locked over the same point on the equator.
+          </p>
+        </div>
+      </div>
+
+      <div class="orbit-workbench">
+        <div class="canvas-well">
+          <div class="canvas-header-bar">
+            <div>
+              <span class="coord-label" id="orbit-canvas-title">Live Polar–Equatorial Orbit View</span>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);" id="orbit-scale-caption">Radial spacing compressed so LEO, MEO, and GEO bands stay clearly visible.</div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="btn-scale-edu" onclick="setOrbitScaleMode('edu')">Educational Scale</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-scale-true" onclick="setOrbitScaleMode('true')">True Scale</button>
+            </div>
+          </div>
+
+          <canvas id="orbit-canvas" class="sim-canvas" aria-label="Interactive Earth and satellite orbit simulation"></canvas>
+
+          <div class="canvas-legend">
+            <span class="legend-item"><span class="legend-dot dot-leo"></span> LEO (180–2,000 km)</span>
+            <span class="legend-item"><span class="legend-dot dot-meo"></span> MEO (2,000–35,786 km)</span>
+            <span class="legend-item"><span class="legend-dot dot-geo"></span> GEO (35,786 km)</span>
+            <span class="legend-item"><span class="legend-dot dot-sat"></span> Active Satellite &amp; Footprint</span>
+          </div>
+        </div>
+
+        <div class="panel card-wrapper" style="display: grid; gap: var(--space-md); align-content: start;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="coord-label">Mission Control &amp; Telemetry</span>
+            <span id="orbit-class-badge" class="badge badge-mint">LEO · Low Earth Orbit</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Satellite Presets</span>
+            <div class="preset-grid">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="preset-nepalisat" onclick="selectOrbitPreset('nepalisat')">NepaliSat-1 (400 km)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="preset-sputnik" onclick="selectOrbitPreset('sputnik')">Sputnik-1 (577 km)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="preset-gps" onclick="selectOrbitPreset('gps')">GPS MEO (20,200 km)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="preset-geo" onclick="selectOrbitPreset('geo')">GEO TV (35,786 km)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="orbit-alt-slider">
+              <span>Orbital Altitude (km)</span>
+              <span id="orbit-alt-range-hint">180 – 35,786 km</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="orbit-alt-slider" min="180" max="35786" step="10" value="400" oninput="syncAltitudeFromSlider(this.value)">
+              <input type="number" id="orbit-alt-input" min="180" max="35786" step="10" value="400" style="width: 112px;" oninput="syncAltitudeFromNumber(this.value)" aria-label="Orbital altitude in kilometers">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Simulation Playback &amp; Time Warp</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-orbit-play" onclick="toggleOrbitPlay()">Pause</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="speed-100" onclick="setOrbitSpeed(100)">100×</button>
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="speed-600" onclick="setOrbitSpeed(600)">600×</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="speed-2400" onclick="setOrbitSpeed(2400)">2,400×</button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="coord-label">Orbital Speed</span>
+              <span class="telemetry-val" id="tel-speed">7.67 km/s</span>
+              <span class="telemetry-sub" id="tel-speed-kph">27,610 km/h</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Revolution Period</span>
+              <span class="telemetry-val" id="tel-period">92.6 min</span>
+              <span class="telemetry-sub" id="tel-orbits-day">15.5 orbits / day</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">One-Way Signal Delay</span>
+              <span class="telemetry-val" id="tel-latency">1.33 ms</span>
+              <span class="telemetry-sub" id="tel-roundtrip">2.67 ms round-trip</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Earth Footprint</span>
+              <span class="telemetry-val" id="tel-footprint">3.0%</span>
+              <span class="telemetry-sub" id="tel-sats-needed">~34× narrower than GEO</span>
+            </div>
+          </div>
+
+          <div class="observation-well" id="orbit-live-note" style="font-family: var(--font-body); font-size: 0.92rem; color: var(--on-surface-variant);">
+            At 400 km (LEO), NepaliSat-1 circles Earth roughly every 90 minutes, giving ground stations in Nepal a 6–10 minute communication window per overhead pass.
+          </div>
+        </div>
+      </div>
+
+      <!-- Orbital Altitude vs Period Curve -->
+      <div class="panel curve-panel">
+        <div>
+          <span class="coord-label">Kepler’s Third Law in Orbit</span>
+          <svg id="altitude-curve-svg" class="curve-svg" viewBox="0 0 640 230" aria-label="Chart showing orbital period increasing from 1.5 hours in LEO to 24 hours in GEO">
+            <!-- Grid lines -->
+            <line x1="64" y1="30" x2="610" y2="30" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <line x1="64" y1="80" x2="610" y2="80" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <line x1="64" y1="130" x2="610" y2="130" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <line x1="64" y1="185" x2="610" y2="185" stroke="var(--outline)"/>
+            <line x1="64" y1="20" x2="64" y2="185" stroke="var(--outline)"/>
+
+            <!-- Y-axis labels (Period in Hours) -->
+            <text x="54" y="34" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">24 h</text>
+            <text x="54" y="84" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">16 h</text>
+            <text x="54" y="134" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">8 h</text>
+            <text x="54" y="188" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">0 h</text>
+
+            <!-- X-axis labels (Altitude in km) -->
+            <text x="64" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">0</text>
+            <text x="216" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">10,000</text>
+            <text x="372" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">20,200 (GPS)</text>
+            <text x="605" y="205" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">35,786 km (GEO)</text>
+
+            <!-- LEO shaded band -->
+            <rect x="67" y="20" width="28" height="165" fill="var(--mint-tint)"/>
+            <text x="81" y="42" text-anchor="middle" fill="var(--positive)" font-family="JetBrains Mono" font-size="10">LEO</text>
+
+            <!-- Curve Path populated by JS -->
+            <path id="kepler-area-path" fill="var(--brass-tint)" stroke="none"/>
+            <path id="kepler-curve-path" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+
+            <!-- Fixed Reference Markers -->
+            <circle cx="70" cy="175" r="4.5" fill="var(--data-3)"/>
+            <text x="79" y="168" fill="var(--data-3)" font-family="JetBrains Mono" font-size="10">NepaliSat-1 (~90m)</text>
+
+            <circle cx="372" cy="108" r="4.5" fill="var(--data-2)"/>
+            <text x="372" y="96" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono" font-size="10">GPS (12h)</text>
+
+            <circle cx="608" cy="30" r="4.5" fill="var(--data-1)"/>
+            <text x="598" y="48" text-anchor="end" fill="var(--data-1)" font-family="JetBrains Mono" font-size="10">GEO (24h)</text>
+
+            <!-- Live altitude indicator dot -->
+            <line id="curve-cursor-line" x1="70" y1="20" x2="70" y2="185" stroke="var(--data-4)" stroke-dasharray="3 3"/>
+            <circle id="curve-cursor-dot" cx="70" cy="175" r="6" fill="var(--data-4)" stroke="var(--background)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div style="display: grid; gap: var(--space-sm);">
+          <h3>Why Higher Orbits Take Much Longer</h3>
+          <p style="font-size: 0.9375rem;">
+            Notice the upward curve: doubling altitude does <em>not</em> merely double orbital time. Higher orbits have both a larger circular path <strong>and</strong> weaker gravity (slower speed), so revolution period climbs rapidly—from <strong>~1.5 hours</strong> at 400 km to <strong>12 hours</strong> at 20,200 km and <strong>24 hours</strong> at 35,786 km.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: UPLINK & DOWNLINK MICROWAVE SIGNAL LAB -->
+    <section id="signal-link" class="section-block">
+      <div class="section-header">
+        <span class="coord-label">02 · Telecommunication Signal Physics</span>
+        <h2>Microwave Uplinks &amp; Downlinks Penetrate the Ionosphere</h2>
+      </div>
+
+      <div class="section-intro-row">
+        <p>
+          Ordinary AM/FM radio waves bounce back to Earth off the <strong>ionosphere</strong>, making them useless for reaching satellites in space. Telecommunication satellites therefore use high-frequency <strong>microwave signals (1–30 GHz)</strong> that pass straight through the ionosphere in focused <strong>line-of-sight</strong> beams.
+        </p>
+        <p>
+          Inside the satellite, a device called a <strong>transponder</strong> receives the weak <strong>uplink</strong> signal from Earth, amplifies it, and shifts it to a lower <strong>downlink</strong> frequency so the loud outgoing broadcast never drowns out the faint incoming signal.
+        </p>
+      </div>
+
+      <div class="panel signal-workbench">
+        <div class="signal-controls-bar">
+          <div class="control-group">
+            <span class="control-label">Frequency Band</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="band-c" onclick="setSignalBand('C')">C-Band (6 / 4 GHz)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="band-ku" onclick="setSignalBand('Ku')">Ku-Band (14 / 12 GHz)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Satellite Altitude Link</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="link-leo" onclick="setSignalOrbit('LEO')">LEO (400 km)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="link-meo" onclick="setSignalOrbit('MEO')">MEO (20,200 km)</button>
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="link-geo" onclick="setSignalOrbit('GEO')">GEO (35,786 km)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Weather Condition</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="weather-clear" onclick="setSignalWeather('clear')">Clear Sky</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="weather-rain" onclick="setSignalWeather('rain')">Monsoon Rain Fade</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-sm" onclick="pulseMicrowavePacket()">Send Signal Burst</button>
+        </div>
+
+        <div class="signal-diagram-wrap">
+          <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+              <span class="coord-label" id="signal-summary-label">C-Band · GEO 35,786 km · Clear Sky</span>
+              <span class="badge badge-brass" id="signal-rtt-badge">Round-Trip Delay: 238.7 ms</span>
+            </div>
+
+            <svg id="microwave-svg" class="signal-svg" viewBox="0 0 680 310" aria-label="Interactive uplink and downlink microwave signal diagram">
+              <!-- Space stars -->
+              <circle cx="80" cy="40" r="1.2" fill="var(--on-surface-variant)"/>
+              <circle cx="200" cy="25" r="1.5" fill="var(--on-surface-variant)"/>
+              <circle cx="520" cy="35" r="1.3" fill="var(--on-surface-variant)"/>
+              <circle cx="620" cy="60" r="1.4" fill="var(--on-surface-variant)"/>
+
+              <!-- Ionosphere Layer -->
+              <path d="M 10 155 Q 340 120 670 155" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7"/>
+              <path d="M 10 175 Q 340 140 670 175" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 6" opacity="0.4"/>
+              <text x="340" y="132" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">IONOSPHERE (MICROWAVES PASS STRAIGHT THROUGH)</text>
+
+              <!-- Rain cloud overlay (toggled via JS) -->
+              <g id="rain-cloud-group" opacity="0">
+                <ellipse cx="170" cy="215" rx="68" ry="18" fill="var(--data-context)" opacity="0.65"/>
+                <ellipse cx="510" cy="215" rx="68" ry="18" fill="var(--data-context)" opacity="0.65"/>
+                <text x="340" y="218" text-anchor="middle" fill="var(--warning)" font-family="JetBrains Mono" font-size="11">HEAVY RAIN ATTENUATES HIGH-FREQUENCY KU-BAND</text>
+              </g>
+
+              <!-- Earth curvature -->
+              <path d="M 0 285 Q 340 245 680 285 L 680 310 L 0 310 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Ground Station Left (Uplink Dish) -->
+              <g transform="translate(95, 250)">
+                <rect x="-12" y="4" width="24" height="16" fill="var(--outline)"/>
+                <path d="M -22 -14 Q 0 10 22 -14" fill="none" stroke="var(--on-surface)" stroke-width="3"/>
+                <line x1="0" y1="-2" x2="10" y2="-18" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="10" cy="-18" r="3" fill="var(--primary)"/>
+                <text x="0" y="38" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="11">GROUND STATION</text>
+                <text x="0" y="52" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="10">UPLINK TX</text>
+              </g>
+
+              <!-- Ground Receiver Right (Downlink Dish) -->
+              <g transform="translate(585, 250)">
+                <rect x="-12" y="4" width="24" height="16" fill="var(--outline)"/>
+                <path d="M -22 -14 Q 0 10 22 -14" fill="none" stroke="var(--on-surface)" stroke-width="3"/>
+                <line x1="0" y1="-2" x2="-10" y2="-18" stroke="var(--tertiary)" stroke-width="2"/>
+                <circle cx="-10" cy="-18" r="3" fill="var(--tertiary)"/>
+                <text x="0" y="38" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="11">USER RECEIVER</text>
+                <text x="0" y="52" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="10">DOWNLINK RX</text>
+              </g>
+
+              <!-- Satellite Transponder at Top -->
+              <g transform="translate(340, 60)">
+                <rect x="-65" y="-8" width="42" height="16" rx="2" fill="var(--data-2)" opacity="0.8"/>
+                <rect x="23" y="-8" width="42" height="16" rx="2" fill="var(--data-2)" opacity="0.8"/>
+                <rect x="-20" y="-16" width="40" height="32" rx="4" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="0" cy="0" r="6" fill="var(--positive)"/>
+                <text x="0" y="-26" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono" font-size="11">SATELLITE TRANSPONDER</text>
+              </g>
+
+              <!-- Uplink & Downlink Beams -->
+              <line id="beam-uplink" x1="108" y1="228" x2="322" y2="76" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="8 6"/>
+              <line id="beam-downlink" x1="358" y1="76" x2="572" y2="228" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+              <!-- Labels along beams -->
+              <rect x="132" y="138" width="136" height="22" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="1"/>
+              <text id="svg-uplink-label" x="200" y="153" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">UPLINK · 6.0 GHz</text>
+
+              <rect x="412" y="138" width="144" height="22" rx="3" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1"/>
+              <text id="svg-downlink-label" x="484" y="153" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">DOWNLINK · 4.0 GHz</text>
+
+              <!-- Animated Packet Dot -->
+              <circle id="signal-packet-dot" cx="108" cy="228" r="6" fill="var(--positive)" opacity="0"/>
+            </svg>
+
+            <div class="telemetry-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+              <div class="telemetry-cell">
+                <span class="coord-label">Uplink Frequency</span>
+                <span class="telemetry-val" id="sig-up-freq" style="color: var(--primary);">6.0 GHz</span>
+                <span class="telemetry-sub">High-power ground TX</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="coord-label">Downlink Frequency</span>
+                <span class="telemetry-val" id="sig-down-freq" style="color: var(--tertiary);">4.0 GHz</span>
+                <span class="telemetry-sub">Lower loss, solar-powered</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="coord-label">Signal Quality</span>
+                <span class="telemetry-val" id="sig-quality" style="color: var(--positive);">99.4% Clear</span>
+                <span class="telemetry-sub" id="sig-weather-note">Minimal atmospheric loss</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-card-list">
+            <span class="coord-label">Inspect Signal Stages</span>
+            <button type="button" class="stage-btn is-selected" id="stage-btn-1" onclick="selectSignalStage(1)">
+              <span class="coord-label" style="color: var(--primary);">Stage 1 · Uplink (Earth → Space)</span>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                A large Earth station dish beams data upward at the <strong>higher frequency</strong> (e.g. 6 GHz or 14 GHz). Ground stations have massive electrical power to overcome the slightly higher atmospheric attenuation at higher frequencies.
+              </span>
+            </button>
+
+            <button type="button" class="stage-btn" id="stage-btn-2" onclick="selectSignalStage(2)">
+              <span class="coord-label" style="color: var(--positive);">Stage 2 · Satellite Transponder</span>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                The satellite’s transponder acts as a space relay: it filters noise, <strong>amplifies</strong> the tiny received micro-watts, and <strong>shifts the frequency downward</strong> so outgoing signals never jam the incoming antenna.
+              </span>
+            </button>
+
+            <button type="button" class="stage-btn" id="stage-btn-3" onclick="selectSignalStage(3)">
+              <span class="coord-label" style="color: var(--tertiary);">Stage 3 · Downlink (Space → Earth)</span>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                The satellite beams data back down at the <strong>lower frequency</strong> (e.g. 4 GHz or 12 GHz). Lower frequencies travel more efficiently through clouds and save precious solar battery power onboard the satellite.
+              </span>
+            </button>
+
+            <div class="panel-low" id="stage-detail-callout" style="font-size: 0.9rem; color: var(--on-surface);">
+              <strong>Exam Key Rule:</strong> Uplink frequency is always higher than downlink frequency (e.g., 6 GHz up / 4 GHz down) to prevent self-interference and conserve satellite power.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GPS NAVIGATION MECHANICS & TRILATERATION SIMULATOR -->
+    <section id="gps-simulator" class="section-block">
+      <div class="section-header">
+        <span class="coord-label">03 · Global Positioning System (GPS) Mechanics</span>
+        <h2>Twenty-Four Satellites at 20,200 km Solve Position &amp; Clock Error Together</h2>
+      </div>
+
+      <div class="section-intro-row">
+        <p>
+          The <strong>Global Positioning System (GPS)</strong> uses a constellation of <strong>24 operational satellites</strong> arranged in 6 orbital planes at <strong>20,200 km (MEO)</strong>, completing one revolution every <strong>12 hours</strong>. Every satellite carries ultra-precise atomic clocks and broadcasts its exact position and departure timestamp at the speed of light.
+        </p>
+        <p>
+          Your phone multiplies travel time by the speed of light (<strong>d = c × Δt</strong>) to measure distance to each satellite—a geometry method called <strong>trilateration</strong>. Because a smartphone lacks an expensive atomic clock, its clock has a tiny offset error, requiring at least <strong>4 satellites</strong> to lock your position accurately.
+        </p>
+      </div>
+
+      <div class="gps-workbench">
+        <div class="canvas-well">
+          <div class="canvas-header-bar">
+            <div>
+              <span class="coord-label">Interactive GPS Trilateration Grid</span>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);">Click or drag anywhere on the grid to move the GPS receiver, or jump to a Nepal city.</div>
+            </div>
+            <span id="gps-lock-badge" class="badge badge-mint">4 Sats · Exact Lock</span>
+          </div>
+
+          <canvas id="gps-canvas" class="sim-canvas" style="min-height: 370px; cursor: crosshair;" aria-label="Interactive 2D GPS trilateration simulator canvas"></canvas>
+
+          <div class="canvas-legend">
+            <span class="legend-item"><span class="legend-dot dot-sat"></span> True Receiver Position</span>
+            <span class="legend-item"><span class="legend-dot dot-meo"></span> Measured Pseudorange Rings</span>
+            <span class="legend-item"><span class="legend-dot dot-leo"></span> Computed GPS Solution</span>
+          </div>
+        </div>
+
+        <div class="panel card-wrapper" style="display: grid; gap: var(--space-md); align-content: start;">
+          <div class="control-group">
+            <span class="control-label">Receiver Location Presets</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="loc-ktm" onclick="setGpsReceiverPreset('ktm')">Kathmandu</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="loc-pkr" onclick="setGpsReceiverPreset('pkr')">Pokhara</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="loc-everest" onclick="setGpsReceiverPreset('everest')">Mt. Everest</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Toggle Visible Satellites (Test 1 vs 2 vs 3 vs 4)</span>
+            <div class="sat-toggle-grid">
+              <button type="button" class="sat-toggle-btn is-on" id="gps-sat-btn-0" onclick="toggleGpsSat(0)">
+                <span>PRN-04 (NW)</span><span id="gps-sat-state-0">ON</span>
+              </button>
+              <button type="button" class="sat-toggle-btn is-on" id="gps-sat-btn-1" onclick="toggleGpsSat(1)">
+                <span>PRN-11 (NE)</span><span id="gps-sat-state-1">ON</span>
+              </button>
+              <button type="button" class="sat-toggle-btn is-on" id="gps-sat-btn-2" onclick="toggleGpsSat(2)">
+                <span>PRN-17 (SW)</span><span id="gps-sat-state-2">ON</span>
+              </button>
+              <button type="button" class="sat-toggle-btn is-on" id="gps-sat-btn-3" onclick="toggleGpsSat(3)">
+                <span>PRN-23 (SE)</span><span id="gps-sat-state-3">ON</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="gps-clock-slider">
+              <span>Receiver Quartz Clock Error</span>
+              <span id="gps-clock-val">+12 µs (3.6 km offset)</span>
+            </label>
+            <input type="range" id="gps-clock-slider" min="-40" max="40" step="2" value="12" oninput="setGpsClockBias(this.value)">
+          </div>
+
+          <div class="observation-well" id="gps-diagnosis-box" style="font-family: var(--font-body); font-size: 0.92rem;">
+            <strong>4 Satellites Locked:</strong> Even with a +12 µs clock error shifting all four rings outward by 3.6 km, the 4th satellite lets the receiver mathematically subtract that clock bias and snap onto the true position!
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Satellite</th>
+                  <th>Status</th>
+                  <th>Travel Time</th>
+                  <th>Measured Dist.</th>
+                </tr>
+              </thead>
+              <tbody id="gps-table-body">
+                <tr>
+                  <td class="num-col">PRN-04</td>
+                  <td>Locked</td>
+                  <td class="num-col">68.2 ms</td>
+                  <td class="num-col">20,446 km</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: KEY SATELLITE MILESTONES -->
+    <section id="milestones" class="section-block">
+      <div class="section-header">
+        <span class="coord-label">04 · Historical &amp; National Milestones</span>
+        <h2>From Sputnik-1 (1957) to Nepal’s First Nanosatellite (2019)</h2>
+      </div>
+
+      <div class="milestones-grid">
+        <!-- Sputnik-1 Card -->
+        <article class="panel milestone-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="badge badge-brass">Oct 4, 1957 · USSR</span>
+            <span class="coord-label">World’s First Artificial Satellite</span>
+          </div>
+          <h3>Sputnik-1</h3>
+          <p style="font-size: 0.95rem;">
+            Launched by the Soviet Union on <strong>October 4, 1957</strong>, Sputnik-1 proved humanity could place a spacecraft into stable Earth orbit. Its polished 58 cm metal sphere (<strong>83.6 kg</strong>) carried four whip antennas broadcasting steady radio pulses (“beep-beep”) picked up by receivers worldwide for 21 days.
+          </p>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="coord-label">Launch Date</span>
+              <span class="telemetry-val">Oct 4, 1957</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Mass / Orbit</span>
+              <span class="telemetry-val">83.6 kg · LEO</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Period</span>
+              <span class="telemetry-val">~96.2 min</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Legacy</span>
+              <span class="telemetry-val">Space Age Dawn</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- NepaliSat-1 Card -->
+        <article class="panel milestone-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="badge badge-mint">April 18, 2019 · Nepal</span>
+            <span class="coord-label">1U Cubical Nanosatellite</span>
+          </div>
+          <h3>NepaliSat-1</h3>
+          <div class="cubesat-row">
+            <svg width="112" height="112" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="24" y="24" width="72" height="72" rx="4" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"/>
+              <rect x="30" y="30" width="60" height="60" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1"/>
+              <!-- Solar cell grid lines -->
+              <line x1="50" y1="30" x2="50" y2="90" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="70" y1="30" x2="70" y2="90" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="30" y1="50" x2="90" y2="50" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="30" y1="70" x2="90" y2="70" stroke="var(--outline)" stroke-width="1"/>
+              <!-- Camera lens -->
+              <circle cx="60" cy="60" r="10" fill="var(--surface-container)" stroke="var(--positive)" stroke-width="2"/>
+              <circle cx="60" cy="60" r="4" fill="var(--tertiary)"/>
+              <!-- UHF Antenna -->
+              <line x1="88" y1="24" x2="108" y2="6" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="32" y1="24" x2="12" y2="6" stroke="var(--primary)" stroke-width="2"/>
+            </svg>
+            <p style="font-size: 0.95rem;">
+              Nepal’s first satellite launched on <strong>April 18, 2019</strong> (02:31 NPT) aboard a Cygnus spacecraft to the ISS. Developed by Nepali engineers <strong>Abhas Maskey</strong> and <strong>Hariram Shrestha</strong> under the BIRDS-3 project with NAST, it is a <strong>1.33 kg cubical nanosatellite</strong> (10 × 10 × 11.35 cm) operating at <strong>400 km altitude</strong>.
+            </p>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="coord-label">Launch Date</span>
+              <span class="telemetry-val">April 18, 2019</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Mass &amp; Form</span>
+              <span class="telemetry-val">1.33 kg CubeSat</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Altitude / Period</span>
+              <span class="telemetry-val">400 km · 90 min</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="coord-label">Nepal Coverage</span>
+              <span class="telemetry-val">6–10 min / pass</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- NepaliSat-1 Pass Window Mini-Simulator -->
+      <div class="panel pass-simulator">
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="coord-label">NepaliSat-1 Overhead Pass Explorer</span>
+          <h3>Why Coverage Over Nepal Lasts Only 6–10 Minutes</h3>
+          <p style="font-size: 0.94rem;">
+            Because NepaliSat-1 orbits at just <strong>400 km (LEO)</strong>, it travels at <strong>7.67 km/s</strong> and sees a narrow circular ground footprint (~2,200 km radius). Slide the orbital pass timeline below to watch NepaliSat-1 enter line-of-sight over Kathmandu’s ground station at NAST, reach peak elevation, and dip below the horizon <strong>8 minutes</strong> later.
+          </p>
+          <div class="control-group" style="margin-top: var(--space-xs);">
+            <label class="control-label" for="pass-time-slider">
+              <span>Pass Timeline (Minute 0 to 12)</span>
+              <span id="pass-time-label">t = 4.0 min · Peak Overhead</span>
+            </label>
+            <input type="range" id="pass-time-slider" min="0" max="12" step="0.2" value="4.0" oninput="updateNepalPass(this.value)">
+          </div>
+          <div class="observation-well" id="pass-status-box" style="font-family: var(--font-body); font-size: 0.9rem;">
+            <strong>In Coverage Window (Minute 4.0):</strong> Elevation angle 78° — strong UHF/VHF downlink to NAST Khumaltar ground station.
+          </div>
+        </div>
+
+        <div class="observation-well">
+          <svg id="nepal-pass-svg" viewBox="0 0 420 200" style="width: 100%; height: auto; min-height: 170px; display: block;" aria-label="NepaliSat-1 overhead pass arc over Nepal">
+            <!-- Ground horizon -->
+            <line x1="20" y1="168" x2="400" y2="168" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Nepal region highlight -->
+            <rect x="145" y="160" width="130" height="8" rx="2" fill="var(--mint-tint)" stroke="var(--positive)" stroke-width="1"/>
+            <text x="210" y="186" text-anchor="middle" fill="var(--positive)" font-family="JetBrains Mono" font-size="11">NEPAL · NAST GROUND STATION</text>
+
+            <!-- Pass Arc -->
+            <path d="M 35 150 Q 210 15 385 150" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- Active communication cone -->
+            <polygon id="pass-cone" points="210,82 145,164 275,164" fill="var(--mint-tint)" opacity="0.65"/>
+            <line id="pass-link-line" x1="210" y1="82" x2="210" y2="164" stroke="var(--positive)" stroke-width="2" stroke-dasharray="5 3"/>
+
+            <!-- Satellite marker -->
+            <g id="pass-sat-marker" transform="translate(210, 82)">
+              <rect x="-8" y="-8" width="16" height="16" rx="2" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+            </g>
+            <text id="pass-elev-text" x="210" y="64" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">400 km · IN VIEW</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GRADE 9 STUDENT STUDY NOTES & EXAM CHEAT SHEET -->
+    <section id="study-notes" class="study-notes-section">
+      <div class="section-header" style="border-bottom-color: var(--outline);">
+        <span class="badge badge-brass" style="width: fit-content;">Exam Revision Kit · Copy to School Notebook</span>
+        <h2>Grade 9 Student Study Notes &amp; Exam Cheat Sheet</h2>
+        <p>
+          Everything required for Grade 9 ICT exams—concise definitions, orbital formulas, LEO/MEO/GEO comparison tables, and exact satellite milestone dates. Click <strong>Copy Note</strong> on any card or copy the complete study sheet into your notebook.
+        </p>
+      </div>
+
+      <div class="notes-toolbar">
+        <div class="notes-progress-pill">
+          <span>Notebook Checklist:</span>
+          <strong id="notebook-progress-text">0 / 12 notes copied</strong>
+        </div>
+        <div class="notes-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyAllStudyNotes()">Copy All Study Notes</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="downloadStudyNotes()">Download .TXT Sheet</button>
+          <span class="inline-status" id="notes-copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- 5A. Essential Definitions -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3>A. Essential Grade 9 Definitions</h3>
+          <span class="coord-label">12 Core Exam Terms</span>
+        </div>
+        <div class="definitions-grid" id="definitions-grid"></div>
+      </div>
+
+      <!-- 5B. Key Formulas & Constants -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3>B. Essential Formulas &amp; Constants</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copySectionText('formulas', this)">Copy Formulas Section</button>
+        </div>
+        <div class="formulas-grid">
+          <div class="formula-box">
+            <span class="coord-label">1. Signal Distance (GPS Ranging)</span>
+            <div class="formula-expr">d = c × Δt</div>
+            <p style="font-size: 0.875rem;">
+              <strong>c</strong> = 3 × 10<sup>8</sup> m/s (300,000 km/s), <strong>Δt</strong> = signal travel time. Example: GPS signal at 20,200 km takes 20,200 / 300,000 = <strong>0.0673 s (67.3 ms)</strong> one-way.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="coord-label">2. Round-Trip Communication Delay</span>
+            <div class="formula-expr">t<sub>RT</sub> = (2 × h) / c</div>
+            <p style="font-size: 0.875rem;">
+              Signal goes up to altitude <strong>h</strong> and back down. Example: GEO (35,786 km) round-trip = (2 × 35,786) / 300,000 ≈ <strong>0.239 s (239 ms)</strong>.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="coord-label">3. Circular Orbital Speed</span>
+            <div class="formula-expr">v = √(μ / (R<sub>E</sub> + h))</div>
+            <p style="font-size: 0.875rem;">
+              <strong>R<sub>E</sub></strong> = 6,371 km, <strong>μ</strong> = 3.986 × 10<sup>5</sup> km<sup>3</sup>/s<sup>2</sup>. Higher altitude <strong>h</strong> gives slower orbital speed (7.67 km/s in LEO vs 3.07 km/s in GEO).
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="coord-label">4. Revolution Period (Kepler’s 3rd Law)</span>
+            <div class="formula-expr">T = 2π × √((R<sub>E</sub> + h)<sup>3</sup> / μ)</div>
+            <p style="font-size: 0.875rem;">
+              Time for one full orbit around Earth: <strong>~90 min</strong> at 400 km (NepaliSat-1), <strong>12 hr</strong> at 20,200 km (GPS), and <strong>24 hr</strong> at 35,786 km (GEO).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5C. Orbital Height Comparison Table -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3>C. Orbital Height Classification Table (LEO vs. MEO vs. GEO)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copySectionText('orbits', this)">Copy Orbit Table</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Orbit Class</th>
+                <th>Altitude Range</th>
+                <th>Revolution Period</th>
+                <th>Orbital Speed</th>
+                <th>Earth Coverage &amp; Delay</th>
+                <th>Key Uses &amp; Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-mint">LEO</span><br><strong style="display: inline-block; margin-top: 4px;">Low Earth Orbit</strong></td>
+                <td class="num-col">180 – 2,000 km</td>
+                <td class="num-col">~88 – 127 min<br>(~90 min at 400 km)</td>
+                <td class="num-col">~6.9 – 7.8 km/s</td>
+                <td>Small footprint; 6–10 min pass over one location; very low delay (~1–10 ms).</td>
+                <td>Earth observation, nanosatellites, space stations, internet constellations. <strong>Examples:</strong> NepaliSat-1 (400 km), Sputnik-1, ISS, Starlink.</td>
+              </tr>
+              <tr>
+                <td><span class="badge">MEO</span><br><strong style="display: inline-block; margin-top: 4px;">Medium Earth Orbit</strong></td>
+                <td class="num-col">2,000 – 35,786 km</td>
+                <td class="num-col">~2 – 24 hours<br>(12 hr at 20,200 km)</td>
+                <td class="num-col">~3.1 – 6.9 km/s</td>
+                <td>Medium footprint; moderate constellation needed (24 sats for GPS); ~67 ms one-way delay.</td>
+                <td>Global navigation, positioning, timing, regional telecom. <strong>Examples:</strong> GPS (20,200 km), Galileo, GLONASS.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-brass">GEO</span><br><strong style="display: inline-block; margin-top: 4px;">Geostationary Orbit</strong></td>
+                <td class="num-col">35,786 km<br>(above equator)</td>
+                <td class="num-col">24 hours<br>(23h 56m sidereal)</td>
+                <td class="num-col">~3.07 km/s</td>
+                <td>Appears fixed in the sky; covers ~1/3 of Earth (3 sats cover globe); high delay (~239 ms round-trip).</td>
+                <td>Satellite TV broadcasting (DTH), weather monitoring, global telecom backbone. <strong>Examples:</strong> INSAT, Himawari, Intelsat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5D. Key Dates & Milestone Facts Table -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3>D. Key Dates, Missions &amp; Specification Facts</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copySectionText('milestones', this)">Copy Milestones Table</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Milestone / System</th>
+                <th>Key Date / Launch</th>
+                <th>Technical Specifications</th>
+                <th>Significance for Grade 9 ICT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sputnik-1</strong></td>
+                <td class="num-col">October 4, 1957</td>
+                <td>USSR; 83.6 kg sphere; 58 cm diameter; elliptical LEO; ~96 min period; 4 radio whip antennas.</td>
+                <td>World’s first artificial Earth satellite; proved radio signals from space could reach Earth.</td>
+              </tr>
+              <tr>
+                <td><strong>GPS Constellation</strong></td>
+                <td class="num-col">24 Satellites<br>(MEO System)</td>
+                <td>20,200 km altitude; 12-hour revolution period; 6 orbital planes; atomic clocks; requires 4 satellites for lock.</td>
+                <td>Provides worldwide 3D position (latitude, longitude, altitude) and accurate timing using trilateration.</td>
+              </tr>
+              <tr>
+                <td><strong>NepaliSat-1</strong></td>
+                <td class="num-col">April 18, 2019<br>(02:31 AM NPT)</td>
+                <td>1.33 kg cubical nanosatellite (1U CubeSat); 400 km LEO; 90-minute revolution period; 6–10 min coverage over Nepal.</td>
+                <td>Nepal’s first satellite (BIRDS-3 / NAST); built by Abhas Maskey &amp; Hariram Shrestha for Earth imaging and communication tests.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GRADE 9 ICT PRACTICE QUIZ -->
+    <section id="exam-quiz" class="section-block">
+      <div class="section-header">
+        <span class="coord-label">06 · Self-Assessment</span>
+        <h2>Grade 9 ICT Exam Check-Your-Understanding Quiz</h2>
+      </div>
+
+      <div class="panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <span class="coord-label">Current Quiz Score</span>
+          <div style="font-family: var(--font-headline); font-size: 1.75rem; font-weight: 500;" id="quiz-score-display">0 / 8 Answered Correctly</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-quiz-reset" onclick="resetQuiz(this)">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Grade 9 ICT Interactive Lab · Telecommunication, Earth Satellites &amp; GPS</span>
+      <span>Grounded in Grade 9 ICT curriculum topics on telecommunication, orbital classifications, GPS mechanics, Sputnik-1, and NepaliSat-1 mission data.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       CONSTANTS & COLOR HELPERS (NO HARDCODED HEX IN BODY)
+       ============================================================ */
+    const EARTH_RADIUS_KM = 6371;
+    const MU_KM3_S2 = 398600.4418;
+    const SPEED_OF_LIGHT_KMS = 299792.458;
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function hexToRgba(varName, alpha) {
+      const hex = cssVar(varName).replace('#', '');
+      if (hex.length !== 6) return cssVar(varName);
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    /* ============================================================
+       PERSISTENT APP STATE
+       ============================================================ */
+    const appState = {
+      altitudeKm: 400,
+      orbitScaleMode: 'edu',
+      orbitSpeed: 600,
+      orbitPlaying: true,
+      signalBand: 'C',
+      signalOrbit: 'GEO',
+      signalWeather: 'clear',
+      signalStage: 1,
+      gpsSats: [true, true, true, true],
+      gpsClockBiasUs: 12,
+      gpsReceiver: { x: 0.56, y: 0.48 },
+      copiedNotes: [],
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* ignore persistence error outside host */
+      }
+    }
+
+    /* ============================================================
+       1. LIVE SATELLITE ORBIT TRACKER
+       ============================================================ */
+    let orbitAnimId = 0;
+    let lastFrameTime = performance.now();
+    let satAngleRad = -Math.PI / 3;
+    let earthAngleRad = 0;
+
+    function computeOrbitPhysics(altKm) {
+      const h = Math.max(180, Math.min(35786, Number(altKm) || 400));
+      const r = EARTH_RADIUS_KM + h;
+      const speedKms = Math.sqrt(MU_KM3_S2 / r);
+      const periodSec = 2 * Math.PI * Math.sqrt(Math.pow(r, 3) / MU_KM3_S2);
+      const periodMin = periodSec / 60;
+      const periodHrs = periodSec / 3600;
+      const oneWayMs = (h / SPEED_OF_LIGHT_KMS) * 1000;
+      const footprintPct = (h / (2 * r)) * 100;
+      let orbitClass = 'LEO';
+      if (h >= 35786) orbitClass = 'GEO';
+      else if (h >= 2000) orbitClass = 'MEO';
+
+      return { h, r, speedKms, periodSec, periodMin, periodHrs, oneWayMs, footprintPct, orbitClass };
+    }
+
+    function updateOrbitUI() {
+      const p = computeOrbitPhysics(appState.altitudeKm);
+      const badge = document.getElementById('orbit-class-badge');
+      const speedEl = document.getElementById('tel-speed');
+      const speedKphEl = document.getElementById('tel-speed-kph');
+      const periodEl = document.getElementById('tel-period');
+      const orbitsDayEl = document.getElementById('tel-orbits-day');
+      const latEl = document.getElementById('tel-latency');
+      const rtEl = document.getElementById('tel-roundtrip');
+      const footEl = document.getElementById('tel-footprint');
+      const satsEl = document.getElementById('tel-sats-needed');
+      const noteEl = document.getElementById('orbit-live-note');
+
+      if (badge) {
+        badge.className = 'badge';
+        if (p.orbitClass === 'LEO') {
+          badge.classList.add('badge-mint');
+          badge.textContent = `LEO · Low Earth Orbit`;
+        } else if (p.orbitClass === 'MEO') {
+          badge.textContent = `MEO · Medium Earth Orbit`;
+        } else {
+          badge.classList.add('badge-brass');
+          badge.textContent = `GEO · Geostationary Orbit`;
+        }
+      }
+
+      if (speedEl) speedEl.textContent = `${p.speedKms.toFixed(2)} km/s`;
+      if (speedKphEl) speedKphEl.textContent = `${Math.round(p.speedKms * 3600).toLocaleString()} km/h`;
+
+      if (periodEl) {
+        if (p.periodMin < 120) {
+          periodEl.textContent = `${p.periodMin.toFixed(1)} min`;
+        } else {
+          periodEl.textContent = `${p.periodHrs.toFixed(2)} hrs`;
+        }
+      }
+      if (orbitsDayEl) {
+        const orbitsPerDay = 86400 / p.periodSec;
+        orbitsDayEl.textContent = `${orbitsPerDay.toFixed(1)} orbits / day`;
+      }
+
+      if (latEl) latEl.textContent = `${p.oneWayMs.toFixed(2)} ms`;
+      if (rtEl) rtEl.textContent = `${(p.oneWayMs * 2).toFixed(2)} ms round-trip`;
+      if (footEl) footEl.textContent = `${p.footprintPct.toFixed(1)}%`;
+
+      if (satsEl) {
+        if (p.orbitClass === 'GEO') satsEl.textContent = `3 GEO sats cover globe`;
+        else if (p.orbitClass === 'MEO') satsEl.textContent = `24 sats for GPS lock`;
+        else satsEl.textContent = `Hundreds needed for global`;
+      }
+
+      if (noteEl) {
+        if (Math.abs(p.h - 400) <= 20) {
+          noteEl.innerHTML = `<strong>NepaliSat-1 Regime (${p.h} km LEO):</strong> Revolves around Earth every ~90 minutes (92.6 min exact), giving Nepal 6–10 minutes of overhead coverage per pass.`;
+        } else if (Math.abs(p.h - 577) <= 25) {
+          noteEl.innerHTML = `<strong>Sputnik-1 Regime (${p.h} km LEO):</strong> Similar average altitude to the world’s first artificial satellite (Oct 4, 1957), circling Earth roughly every 96 minutes.`;
+        } else if (Math.abs(p.h - 20200) <= 300) {
+          noteEl.innerHTML = `<strong>GPS Constellation Regime (${p.h.toLocaleString()} km MEO):</strong> At 20,200 km, a satellite completes one orbit in 12 hours (two orbits per Earth day) and sees ~38% of Earth’s surface.`;
+        } else if (p.h >= 35786) {
+          noteEl.innerHTML = `<strong>Geostationary Orbit (35,786 km GEO):</strong> Period matches Earth’s sidereal rotation (23h 56m). Above the equator, this satellite hovers motionless over a fixed ground dish.`;
+        } else if (p.orbitClass === 'LEO') {
+          noteEl.innerHTML = `<strong>Low Earth Orbit (${p.h.toLocaleString()} km):</strong> Fast orbital speed (${p.speedKms.toFixed(2)} km/s) and tiny signal delay (${p.oneWayMs.toFixed(1)} ms), ideal for Earth imaging and low-latency internet.`;
+        } else {
+          noteEl.innerHTML = `<strong>Medium Earth Orbit (${p.h.toLocaleString()} km):</strong> Bridges the gap between fast LEO nanosatellites and stationary GEO relay satellites.`;
+        }
+      }
+
+      updateCurveCursor(p);
+      highlightOrbitPresetButtons(p.h);
+    }
+
+    function highlightOrbitPresetButtons(h) {
+      const map = {
+        'preset-nepalisat': Math.abs(h - 400) <= 5,
+        'preset-sputnik': Math.abs(h - 577) <= 5,
+        'preset-gps': Math.abs(h - 20200) <= 50,
+        'preset-geo': h >= 35780
+      };
+      Object.keys(map).forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('is-active', map[id]);
+      });
+    }
+
+    function syncAltitudeFromSlider(val) {
+      const num = Math.max(180, Math.min(35786, Number(val) || 400));
+      appState.altitudeKm = num;
+      const inputEl = document.getElementById('orbit-alt-input');
+      if (inputEl) inputEl.value = num;
+      updateOrbitUI();
+      saveState();
+    }
+
+    function syncAltitudeFromNumber(val) {
+      const num = Math.max(180, Math.min(35786, Number(val) || 400));
+      appState.altitudeKm = num;
+      const sliderEl = document.getElementById('orbit-alt-slider');
+      if (sliderEl) sliderEl.value = num;
+      updateOrbitUI();
+      saveState();
+    }
+
+    function selectOrbitPreset(preset) {
+      const altitudes = {
+        nepalisat: 400,
+        sputnik: 577,
+        gps: 20200,
+        geo: 35786
+      };
+      const alt = altitudes[preset] || 400;
+      appState.altitudeKm = alt;
+      const sliderEl = document.getElementById('orbit-alt-slider');
+      const inputEl = document.getElementById('orbit-alt-input');
+      if (sliderEl) sliderEl.value = alt;
+      if (inputEl) inputEl.value = alt;
+      if (preset === 'geo') {
+        satAngleRad = earthAngleRad;
+      }
+      updateOrbitUI();
+      saveState();
+    }
+
+    function setOrbitScaleMode(mode) {
+      appState.orbitScaleMode = mode;
+      const btnEdu = document.getElementById('btn-scale-edu');
+      const btnTrue = document.getElementById('btn-scale-true');
+      const caption = document.getElementById('orbit-scale-caption');
+      if (btnEdu) btnEdu.classList.toggle('is-active', mode === 'edu');
+      if (btnTrue) btnTrue.classList.toggle('is-active', mode === 'true');
+      if (caption) {
+        caption.textContent = mode === 'edu'
+          ? `Radial spacing compressed so LEO, MEO, and GEO bands stay clearly visible.`
+          : `True geometric proportions (Earth R = 6,371 km vs. GEO = 35,786 km). Look how close LEO hugs Earth!`;
+      }
+      saveState();
+    }
+
+    function toggleOrbitPlay() {
+      appState.orbitPlaying = !appState.orbitPlaying;
+      const btn = document.getElementById('btn-orbit-play');
+      if (btn) btn.textContent = appState.orbitPlaying ? 'Pause' : 'Play';
+      saveState();
+    }
+
+    function setOrbitSpeed(mult) {
+      appState.orbitSpeed = mult;
+      [100, 600, 2400].forEach((m) => {
+        const b = document.getElementById(`speed-${m}`);
+        if (b) b.classList.toggle('is-active', m === mult);
+      });
+      saveState();
+    }
+
+    function altitudeToCanvasRadius(altKm, earthR, maxR) {
+      if (appState.orbitScaleMode === 'true') {
+        return earthR * (1 + altKm / EARTH_RADIUS_KM);
+      }
+      /* Educational piecewise scale: keeps LEO, MEO, GEO all distinct */
+      const span = maxR - earthR;
+      if (altKm <= 2000) {
+        const t = (altKm - 180) / (2000 - 180);
+        return earthR + span * (0.09 + 0.21 * Math.max(0, t));
+      }
+      const t2 = (altKm - 2000) / (35786 - 2000);
+      return earthR + span * (0.30 + 0.70 * Math.pow(Math.max(0, t2), 0.75));
+    }
+
+    function drawOrbitCanvas(now) {
+      const canvas = document.getElementById('orbit-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const dpr = window.devicePixelRatio || 1;
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dtSec = Math.min(0.08, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      const physics = computeOrbitPhysics(appState.altitudeKm);
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (appState.orbitPlaying && !reducedMotion) {
+        const earthAngularVel = (2 * Math.PI) / 86164;
+        const satAngularVel = (2 * Math.PI) / physics.periodSec;
+        earthAngleRad = (earthAngleRad + earthAngularVel * dtSec * appState.orbitSpeed) % (Math.PI * 2);
+        satAngleRad = (satAngleRad + satAngularVel * dtSec * appState.orbitSpeed) % (Math.PI * 2);
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const minDim = Math.min(w, h);
+      const maxR = minDim * 0.45;
+      const earthR = appState.orbitScaleMode === 'true' ? minDim * 0.068 : minDim * 0.145;
+
+      ctx.clearRect(0, 0, w, h);
+
+      /* Subtle starfield */
+      ctx.fillStyle = hexToRgba('--on-surface-variant', 0.35);
+      for (let i = 0; i < 36; i++) {
+        const sx = ((i * 97 + 23) % 100) / 100 * w;
+        const sy = ((i * 53 + 17) % 100) / 100 * h;
+        const sr = (i % 3 === 0 ? 1.6 : 1.0) * (window.devicePixelRatio || 1);
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Orbital bands */
+      const rLeoOuter = altitudeToCanvasRadius(2000, earthR, maxR);
+      const rMeoOuter = altitudeToCanvasRadius(35786, earthR, maxR);
+
+      /* MEO tint ring */
+      ctx.beginPath();
+      ctx.arc(cx, cy, rMeoOuter, 0, Math.PI * 2);
+      ctx.arc(cx, cy, rLeoOuter, 0, Math.PI * 2, true);
+      ctx.fillStyle = hexToRgba('--data-2', 0.04);
+      ctx.fill();
+
+      /* LEO tint ring */
+      ctx.beginPath();
+      ctx.arc(cx, cy, rLeoOuter, 0, Math.PI * 2);
+      ctx.arc(cx, cy, earthR, 0, Math.PI * 2, true);
+      ctx.fillStyle = hexToRgba('--data-3', 0.07);
+      ctx.fill();
+
+      /* Dashed reference boundaries */
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1.2 * (window.devicePixelRatio || 1);
+
+      ctx.strokeStyle = hexToRgba('--data-3', 0.55);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rLeoOuter, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = hexToRgba('--data-1', 0.65);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rMeoOuter, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      /* Active Satellite Orbit Path */
+      const rSat = altitudeToCanvasRadius(physics.h, earthR, maxR);
+      ctx.strokeStyle = hexToRgba('--data-4', 0.75);
+      ctx.lineWidth = 1.6 * (window.devicePixelRatio || 1);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rSat, 0, Math.PI * 2);
+      ctx.stroke();
+
+      /* Earth disc */
+      ctx.beginPath();
+      ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
+      ctx.fillStyle = cssVar('--surface-container-high');
+      ctx.fill();
+      ctx.strokeStyle = cssVar('--tertiary');
+      ctx.lineWidth = 1.8 * (window.devicePixelRatio || 1);
+      ctx.stroke();
+
+      /* Rotating Earth Equator Meridian / Nepal Ground Marker */
+      const pinX = cx + Math.cos(earthAngleRad) * (earthR * 0.78);
+      const pinY = cy + Math.sin(earthAngleRad) * (earthR * 0.78);
+      ctx.strokeStyle = hexToRgba('--tertiary', 0.4);
+      ctx.lineWidth = 1 * (window.devicePixelRatio || 1);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(earthAngleRad) * earthR, cy + Math.sin(earthAngleRad) * earthR);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 3.8 * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+      ctx.fillStyle = cssVar('--positive');
+      ctx.fill();
+
+      /* Satellite Position & Coverage Cone */
+      const satX = cx + Math.cos(satAngleRad) * rSat;
+      const satY = cy + Math.sin(satAngleRad) * rSat;
+      const halfConeAngle = Math.acos(EARTH_RADIUS_KM / physics.r);
+      const tangentDist = Math.sqrt(Math.max(1, rSat * rSat - earthR * earthR));
+      const coneSpread = Math.min(Math.PI / 2 - 0.08, halfConeAngle);
+      const dirToCenter = Math.atan2(cy - satY, cx - satX);
+
+      ctx.beginPath();
+      ctx.moveTo(satX, satY);
+      ctx.lineTo(
+        satX + Math.cos(dirToCenter - coneSpread) * Math.min(tangentDist, rSat - earthR * 0.35),
+        satY + Math.sin(dirToCenter - coneSpread) * Math.min(tangentDist, rSat - earthR * 0.35)
+      );
+      ctx.lineTo(
+        satX + Math.cos(dirToCenter + coneSpread) * Math.min(tangentDist, rSat - earthR * 0.35),
+        satY + Math.sin(dirToCenter + coneSpread) * Math.min(tangentDist, rSat - earthR * 0.35)
+      );
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba('--data-4', 0.14);
+      ctx.fill();
+
+      /* Draw Satellite Body */
+      const dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.translate(satX, satY);
+      ctx.rotate(satAngleRad + Math.PI / 2);
+      ctx.fillStyle = cssVar('--data-2');
+      ctx.fillRect(-11 * dpr, -2.5 * dpr, 22 * dpr, 5 * dpr);
+      ctx.fillStyle = cssVar('--data-4');
+      ctx.strokeStyle = cssVar('--on-surface');
+      ctx.lineWidth = 1.2 * dpr;
+      ctx.fillRect(-4.5 * dpr, -4.5 * dpr, 9 * dpr, 9 * dpr);
+      ctx.strokeRect(-4.5 * dpr, -4.5 * dpr, 9 * dpr, 9 * dpr);
+      ctx.restore();
+
+      /* Crisp labels inside canvas */
+      ctx.font = `${Math.round(11 * dpr)}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = cssVar('--on-surface');
+      ctx.textAlign = 'center';
+      ctx.fillText('EARTH', cx, cy + 4 * dpr);
+
+      ctx.fillStyle = cssVar('--primary');
+      ctx.textAlign = 'left';
+      ctx.fillText(`GEO 35,786 km`, cx + rMeoOuter * 0.72, cy - rMeoOuter * 0.72);
+
+      orbitAnimId = requestAnimationFrame(drawOrbitCanvas);
+    }
+
+    function buildAltitudeCurve() {
+      const curvePath = document.getElementById('kepler-curve-path');
+      const areaPath = document.getElementById('kepler-area-path');
+      if (!curvePath || !areaPath) return;
+
+      const xMin = 64;
+      const xMax = 608;
+      const yBase = 185;
+      const yTop = 30;
+      const pts = [];
+      for (let i = 0; i <= 60; i++) {
+        const alt = 180 + (35786 - 180) * (i / 60);
+        const p = computeOrbitPhysics(alt);
+        const x = xMin + ((alt - 180) / (35786 - 180)) * (xMax - xMin);
+        const y = yBase - (p.periodHrs / 24) * (yBase - yTop);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      curvePath.setAttribute('d', `M ${pts.join(' L ')}`);
+      areaPath.setAttribute('d', `M ${xMin},${yBase} L ${pts.join(' L ')} L ${xMax},${yBase} Z`);
+    }
+
+    function updateCurveCursor(p) {
+      const line = document.getElementById('curve-cursor-line');
+      const dot = document.getElementById('curve-cursor-dot');
+      if (!line || !dot) return;
+      const xMin = 64;
+      const xMax = 608;
+      const yBase = 185;
+      const yTop = 30;
+      const x = xMin + ((p.h - 180) / (35786 - 180)) * (xMax - xMin);
+      const y = yBase - (p.periodHrs / 24) * (yBase - yTop);
+      line.setAttribute('x1', x.toFixed(1));
+      line.setAttribute('x2', x.toFixed(1));
+      dot.setAttribute('cx', x.toFixed(1));
+      dot.setAttribute('cy', y.toFixed(1));
+    }
+
+    /* ============================================================
+       2. UPLINK & DOWNLINK MICROWAVE SIGNAL LAB
+       ============================================================ */
+    let signalBurstAnim = 0;
+
+    function updateSignalLabUI() {
+      const band = appState.signalBand;
+      const orbit = appState.signalOrbit;
+      const weather = appState.signalWeather;
+
+      const upFreq = band === 'C' ? '6.0 GHz' : '14.0 GHz';
+      const downFreq = band === 'C' ? '4.0 GHz' : '12.0 GHz';
+      const altMap = { LEO: 400, MEO: 20200, GEO: 35786 };
+      const alt = altMap[orbit] || 35786;
+      const rttMs = ((2 * alt) / SPEED_OF_LIGHT_KMS) * 1000;
+
+      ['C', 'Ku'].forEach((b) => {
+        const el = document.getElementById(`band-${b.toLowerCase()}`);
+        if (el) el.classList.toggle('is-active', b === band);
+      });
+      ['LEO', 'MEO', 'GEO'].forEach((o) => {
+        const el = document.getElementById(`link-${o.toLowerCase()}`);
+        if (el) el.classList.toggle('is-active', o === orbit);
+      });
+      const wClear = document.getElementById('weather-clear');
+      const wRain = document.getElementById('weather-rain');
+      if (wClear) wClear.classList.toggle('is-active', weather === 'clear');
+      if (wRain) wRain.classList.toggle('is-active', weather === 'rain');
+
+      const summary = document.getElementById('signal-summary-label');
+      const rttBadge = document.getElementById('signal-rtt-badge');
+      const upLabel = document.getElementById('svg-uplink-label');
+      const downLabel = document.getElementById('svg-downlink-label');
+      const upVal = document.getElementById('sig-up-freq');
+      const downVal = document.getElementById('sig-down-freq');
+      const qualVal = document.getElementById('sig-quality');
+      const weatherNote = document.getElementById('sig-weather-note');
+      const rainGroup = document.getElementById('rain-cloud-group');
+
+      if (summary) summary.textContent = `${band}-Band · ${orbit} ${alt.toLocaleString()} km · ${weather === 'clear' ? 'Clear Sky' : 'Monsoon Rain'}`;
+      if (rttBadge) rttBadge.textContent = `Round-Trip Delay: ${rttMs.toFixed(1)} ms`;
+      if (upLabel) upLabel.textContent = `UPLINK · ${upFreq}`;
+      if (downLabel) downLabel.textContent = `DOWNLINK · ${downFreq}`;
+      if (upVal) upVal.textContent = upFreq;
+      if (downVal) downVal.textContent = downFreq;
+      if (rainGroup) rainGroup.setAttribute('opacity', weather === 'rain' ? '1' : '0');
+
+      if (qualVal && weatherNote) {
+        if (weather === 'clear') {
+          qualVal.textContent = `99.4% Clear`;
+          qualVal.style.color = 'var(--positive)';
+          weatherNote.textContent = `Ionosphere penetrated cleanly`;
+        } else if (band === 'C') {
+          qualVal.textContent = `96.2% Stable`;
+          qualVal.style.color = 'var(--positive)';
+          weatherNote.textContent = `C-band resists rain fade well`;
+        } else {
+          qualVal.textContent = `71.5% Rain Fade`;
+          qualVal.style.color = 'var(--warning)';
+          weatherNote.textContent = `14/12 GHz scattered by heavy rain`;
+        }
+      }
+    }
+
+    function setSignalBand(band) {
+      appState.signalBand = band;
+      updateSignalLabUI();
+      saveState();
+    }
+
+    function setSignalOrbit(orbit) {
+      appState.signalOrbit = orbit;
+      updateSignalLabUI();
+      saveState();
+    }
+
+    function setSignalWeather(weather) {
+      appState.signalWeather = weather;
+      updateSignalLabUI();
+      saveState();
+    }
+
+    function selectSignalStage(stage) {
+      appState.signalStage = stage;
+      [1, 2, 3].forEach((n) => {
+        const btn = document.getElementById(`stage-btn-${n}`);
+        if (btn) btn.classList.toggle('is-selected', n === stage);
+      });
+      const callout = document.getElementById('stage-detail-callout');
+      if (callout) {
+        if (stage === 1) {
+          callout.innerHTML = `<strong>Stage 1 Focus — Uplink:</strong> Ground stations use large parabolic dishes and high electrical power to fire the higher microwave frequency (${appState.signalBand === 'C' ? '6.0 GHz' : '14.0 GHz'}) cleanly through Earth’s ionosphere.`;
+        } else if (stage === 2) {
+          callout.innerHTML = `<strong>Stage 2 Focus — Transponder:</strong> Inside the satellite, the transponder shifts frequency downward (${appState.signalBand === 'C' ? '6 → 4 GHz' : '14 → 12 GHz'}) and amplifies the weak signal by over a billion times before retransmission.`;
+        } else {
+          callout.innerHTML = `<strong>Stage 3 Focus — Downlink:</strong> Because a satellite runs on limited solar panels, using a lower downlink frequency reduces free-space &amp; rain loss so compact home dishes receive a clear signal.`;
+        }
+      }
+      saveState();
+    }
+
+    function pulseMicrowavePacket() {
+      const dot = document.getElementById('signal-packet-dot');
+      if (!dot) return;
+      cancelAnimationFrame(signalBurstAnim);
+      const start = performance.now();
+      const duration = 1400;
+      dot.setAttribute('opacity', '1');
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        let x, y;
+        if (t < 0.5) {
+          const u = t / 0.5;
+          x = 108 + (322 - 108) * u;
+          y = 228 + (76 - 228) * u;
+          dot.setAttribute('fill', cssVar('--primary'));
+        } else {
+          const d = (t - 0.5) / 0.5;
+          x = 358 + (572 - 358) * d;
+          y = 76 + (228 - 76) * d;
+          dot.setAttribute('fill', cssVar('--tertiary'));
+        }
+        dot.setAttribute('cx', x.toFixed(1));
+        dot.setAttribute('cy', y.toFixed(1));
+        if (t < 1) {
+          signalBurstAnim = requestAnimationFrame(step);
+        } else {
+          dot.setAttribute('opacity', '0');
+        }
+      }
+      signalBurstAnim = requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       3. GPS TRILATERATION SIMULATOR
+       ============================================================ */
+    const GPS_SATELLITES = [
+      { id: 'PRN-04 (NW)', x: 0.22, y: 0.20, baseAltitudeKm: 20200 },
+      { id: 'PRN-11 (NE)', x: 0.79, y: 0.22, baseAltitudeKm: 20200 },
+      { id: 'PRN-17 (SW)', x: 0.20, y: 0.80, baseAltitudeKm: 20200 },
+      { id: 'PRN-23 (SE)', x: 0.81, y: 0.78, baseAltitudeKm: 20200 }
+    ];
+
+    let gpsDragging = false;
+
+    function solve2DTrilateration(sats, measuredDists) {
+      /* Linearized least-squares or intersection estimate */
+      if (sats.length < 3) return null;
+      let estX = 0.5;
+      let estY = 0.5;
+      let estBias = 0;
+      const maxIter = sats.length >= 4 ? 25 : 18;
+
+      for (let iter = 0; iter < maxIter; iter++) {
+        let sumDx = 0, sumDy = 0, sumDb = 0;
+        for (let i = 0; i < sats.length; i++) {
+          const dx = estX - sats[i].x;
+          const dy = estY - sats[i].y;
+          const dist = Math.max(0.001, Math.hypot(dx, dy));
+          const err = (dist + estBias) - measuredDists[i];
+          sumDx += err * (dx / dist);
+          sumDy += err * (dy / dist);
+          if (sats.length >= 4) sumDb += err;
+        }
+        const lr = 0.45 / sats.length;
+        estX -= lr * sumDx;
+        estY -= lr * sumDy;
+        if (sats.length >= 4) estBias -= lr * sumDb;
+      }
+      return { x: estX, y: estY, solvedBias: estBias };
+    }
+
+    function updateGpsUIAndDraw() {
+      const biasUs = Number(appState.gpsClockBiasUs) || 0;
+      const biasDistKm = (biasUs * 1e-6) * SPEED_OF_LIGHT_KMS;
+      const biasNorm = biasDistKm / 40; /* visual scale in normalized grid */
+
+      const clockLabel = document.getElementById('gps-clock-val');
+      if (clockLabel) {
+        const sign = biasUs > 0 ? '+' : '';
+        clockLabel.textContent = `${sign}${biasUs} µs (${sign}${biasDistKm.toFixed(1)} km offset)`;
+      }
+
+      const activeSats = [];
+      const measuredNorms = [];
+      const tableRows = [];
+
+      GPS_SATELLITES.forEach((sat, idx) => {
+        const isOn = !!appState.gpsSats[idx];
+        const btn = document.getElementById(`gps-sat-btn-${idx}`);
+        const st = document.getElementById(`gps-sat-state-${idx}`);
+        if (btn) btn.classList.toggle('is-on', isOn);
+        if (st) st.textContent = isOn ? 'ON' : 'OFF';
+
+        const dx = appState.gpsReceiver.x - sat.x;
+        const dy = appState.gpsReceiver.y - sat.y;
+        const groundSpanKm = Math.hypot(dx, dy) * 3200;
+        const trueSlantKm = Math.sqrt(sat.baseAltitudeKm * sat.baseAltitudeKm + groundSpanKm * groundSpanKm);
+        const measuredKm = trueSlantKm + biasDistKm;
+        const travelMs = (measuredKm / SPEED_OF_LIGHT_KMS) * 1000;
+
+        if (isOn) {
+          activeSats.push(sat);
+          measuredNorms.push(Math.max(0.05, Math.hypot(dx, dy) + biasNorm));
+        }
+
+        tableRows.push(`
+          <tr>
+            <td class="num-col">${sat.id}</td>
+            <td>${isOn ? '<span style="color: var(--positive);">Locked</span>' : '<span style="color: var(--on-surface-variant);">Off</span>'}</td>
+            <td class="num-col">${isOn ? travelMs.toFixed(2) + ' ms' : '—'}</td>
+            <td class="num-col">${isOn ? Math.round(measuredKm).toLocaleString() + ' km' : '—'}</td>
+          </tr>
+        `);
+      });
+
+      const tbody = document.getElementById('gps-table-body');
+      if (tbody) tbody.innerHTML = tableRows.join('');
+
+      const badge = document.getElementById('gps-lock-badge');
+      const diag = document.getElementById('gps-diagnosis-box');
+      const count = activeSats.length;
+
+      if (badge && diag) {
+        badge.className = 'badge';
+        if (count === 0) {
+          badge.classList.add('badge-coral');
+          badge.textContent = `0 Sats · No Signal`;
+          diag.innerHTML = `<strong>No Satellites Enabled:</strong> Enable at least 4 GPS satellites above to measure time-of-flight and compute position.`;
+        } else if (count === 1) {
+          badge.classList.add('badge-coral');
+          badge.textContent = `1 Sat · Infinite Ring`;
+          diag.innerHTML = `<strong>1 Satellite Only:</strong> Knowing your distance to one satellite only places you somewhere along a giant circle—infinite possible locations!`;
+        } else if (count === 2) {
+          badge.classList.add('badge-coral');
+          badge.textContent = `2 Sats · Ambiguous (2 Points)`;
+          diag.innerHTML = `<strong>2 Satellites Only:</strong> Two distance rings cross at two separate points—your receiver cannot tell which intersection is real.`;
+        } else if (count === 3) {
+          badge.classList.add('badge-brass');
+          badge.textContent = `3 Sats · Clock Drift Error`;
+          if (Math.abs(biasUs) === 0) {
+            diag.innerHTML = `<strong>3 Satellites (Zero Clock Error):</strong> Because we artificially set clock error to 0 µs, the 3 rings meet neatly. Now slide <strong>Clock Error</strong> away from zero—watch the rings separate into an ambiguous zone!`;
+          } else {
+            diag.innerHTML = `<strong>3 Satellites + ${biasUs} µs Clock Error:</strong> Real receivers lack atomic clocks! With only 3 satellites, the rings fail to meet cleanly—creating a positioning error. Turn on the <strong>4th satellite</strong> to fix it.`;
+          }
+        } else {
+          badge.classList.add('badge-mint');
+          badge.textContent = `4 Sats · Exact 3D + Time Lock`;
+          diag.innerHTML = `<strong>4 Satellites Locked:</strong> Even with a ${biasUs} µs receiver clock error shifting every ring, the 4th satellite lets the GPS processor solve (x, y, z, Δt<sub>clock</sub>) and snap onto your true location!`;
+        }
+      }
+
+      drawGpsCanvas(activeSats, measuredNorms);
+    }
+
+    function drawGpsCanvas(activeSats, measuredNorms) {
+      const canvas = document.getElementById('gps-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (rect.width > 0 && rect.height > 0) {
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      /* Coordinate graticule */
+      ctx.strokeStyle = hexToRgba('--outline-variant', 0.6);
+      ctx.lineWidth = 1 * dpr;
+      for (let g = 1; g < 6; g++) {
+        ctx.beginPath();
+        ctx.moveTo((w * g) / 6, 0);
+        ctx.lineTo((w * g) / 6, h);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, (h * g) / 6);
+        ctx.lineTo(w, (h * g) / 6);
+        ctx.stroke();
+      }
+
+      /* Nepal schematic outline backdrop */
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.34, h * 0.38);
+      ctx.lineTo(w * 0.68, h * 0.49);
+      ctx.lineTo(w * 0.72, h * 0.58);
+      ctx.lineTo(w * 0.39, h * 0.56);
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba('--surface-container-high', 0.65);
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba('--outline', 0.8);
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.stroke();
+      ctx.restore();
+
+      const rx = appState.gpsReceiver.x * w;
+      const ry = appState.gpsReceiver.y * h;
+      const scaleDim = Math.min(w, h);
+
+      /* Draw pseudorange circles for active satellites */
+      GPS_SATELLITES.forEach((sat, idx) => {
+        const isOn = !!appState.gpsSats[idx];
+        const sx = sat.x * w;
+        const sy = sat.y * h;
+
+        if (isOn) {
+          const activeIndex = activeSats.indexOf(sat);
+          const rad = measuredNorms[activeIndex] * scaleDim;
+
+          /* Signal ray */
+          ctx.save();
+          ctx.setLineDash([4 * dpr, 4 * dpr]);
+          ctx.strokeStyle = hexToRgba('--tertiary', 0.32);
+          ctx.lineWidth = 1.2 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(rx, ry);
+          ctx.stroke();
+          ctx.restore();
+
+          /* Pseudorange circle */
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba('--tertiary', 0.68);
+          ctx.lineWidth = 1.8 * dpr;
+          ctx.stroke();
+          ctx.fillStyle = hexToRgba('--tertiary', 0.04);
+          ctx.fill();
+        }
+
+        /* Satellite node */
+        ctx.beginPath();
+        ctx.arc(sx, sy, 7 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = isOn ? cssVar('--primary') : cssVar('--surface-container-high');
+        ctx.fill();
+        ctx.strokeStyle = isOn ? cssVar('--on-surface') : cssVar('--outline');
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.stroke();
+
+        ctx.font = `${Math.round(10 * dpr)}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = isOn ? cssVar('--on-surface') : cssVar('--on-surface-variant');
+        ctx.textAlign = 'center';
+        ctx.fillText(sat.id.split(' ')[0], sx, sy - 11 * dpr);
+      });
+
+      /* Solved GPS Solution Reticle (if >= 3 sats) */
+      if (activeSats.length >= 3) {
+        const sol = solve2DTrilateration(activeSats, measuredNorms);
+        if (sol) {
+          const solX = sol.x * w;
+          const solY = sol.y * h;
+          ctx.beginPath();
+          ctx.arc(solX, solY, 13 * dpr, 0, Math.PI * 2);
+          ctx.strokeStyle = activeSats.length >= 4 ? cssVar('--positive') : cssVar('--warning');
+          ctx.lineWidth = 2.2 * dpr;
+          ctx.stroke();
+        }
+      }
+
+      /* True Receiver Pin */
+      ctx.beginPath();
+      ctx.arc(rx, ry, 6 * dpr, 0, Math.PI * 2);
+      ctx.fillStyle = cssVar('--data-4');
+      ctx.fill();
+      ctx.strokeStyle = cssVar('--on-surface');
+      ctx.lineWidth = 2 * dpr;
+      ctx.stroke();
+
+      ctx.font = `${Math.round(11 * dpr)}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = cssVar('--on-surface');
+      ctx.textAlign = 'left';
+      ctx.fillText('RECEIVER PIN', rx + 10 * dpr, ry + 4 * dpr);
+    }
+
+    function toggleGpsSat(idx) {
+      appState.gpsSats[idx] = !appState.gpsSats[idx];
+      updateGpsUIAndDraw();
+      saveState();
+    }
+
+    function setGpsClockBias(val) {
+      appState.gpsClockBiasUs = Number(val) || 0;
+      updateGpsUIAndDraw();
+      saveState();
+    }
+
+    function setGpsReceiverPreset(city) {
+      const coords = {
+        ktm: { x: 0.56, y: 0.48 },
+        pkr: { x: 0.48, y: 0.45 },
+        everest: { x: 0.64, y: 0.47 }
+      };
+      appState.gpsReceiver = coords[city] || coords.ktm;
+      ['ktm', 'pkr', 'everest'].forEach((c) => {
+        const btn = document.getElementById(`loc-${c}`);
+        if (btn) btn.classList.toggle('is-active', c === city);
+      });
+      updateGpsUIAndDraw();
+      saveState();
+    }
+
+    function initGpsPointerEvents() {
+      const canvas = document.getElementById('gps-canvas');
+      if (!canvas) return;
+
+      function updateFromClient(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.max(0.12, Math.min(0.88, (clientX - rect.left) / rect.width));
+        const y = Math.max(0.14, Math.min(0.86, (clientY - rect.top) / rect.height));
+        appState.gpsReceiver = { x, y };
+        ['ktm', 'pkr', 'everest'].forEach((c) => {
+          const btn = document.getElementById(`loc-${c}`);
+          if (btn) btn.classList.remove('is-active');
+        });
+        updateGpsUIAndDraw();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        gpsDragging = true;
+        updateFromClient(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (gpsDragging) updateFromClient(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        if (gpsDragging) {
+          gpsDragging = false;
+          saveState();
+        }
+      });
+    }
+
+    /* ============================================================
+       4. NEPALISAT-1 PASS WINDOW SIMULATOR
+       ============================================================ */
+    function updateNepalPass(val) {
+      const t = Number(val) || 0;
+      const frac = t / 12;
+      const x = 35 + (385 - 35) * frac;
+      /* Quadratic Bezier interpolation matching M 35 150 Q 210 15 385 150 */
+      const u = 1 - frac;
+      const y = u * u * 150 + 2 * u * frac * 15 + frac * frac * 150;
+
+      const marker = document.getElementById('pass-sat-marker');
+      const linkLine = document.getElementById('pass-link-line');
+      const cone = document.getElementById('pass-cone');
+      const elevText = document.getElementById('pass-elev-text');
+      const label = document.getElementById('pass-time-label');
+      const statusBox = document.getElementById('pass-status-box');
+
+      const inWindow = t >= 1.5 && t <= 10.5;
+      const elevDeg = Math.max(0, Math.round(90 - Math.abs(t - 6) * 18));
+
+      if (marker) marker.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      if (linkLine) {
+        linkLine.setAttribute('x1', x.toFixed(1));
+        linkLine.setAttribute('y1', y.toFixed(1));
+        linkLine.setAttribute('opacity', inWindow ? '1' : '0.15');
+      }
+      if (cone) {
+        cone.setAttribute('points', `${x.toFixed(1)},${y.toFixed(1)} 145,164 275,164`);
+        cone.setAttribute('opacity', inWindow ? '0.65' : '0.08');
+      }
+      if (elevText) {
+        elevText.setAttribute('x', x.toFixed(1));
+        elevText.setAttribute('y', (y - 16).toFixed(1));
+        elevText.textContent = inWindow ? `400 km · IN VIEW` : `BELOW HORIZON`;
+        elevText.setAttribute('fill', inWindow ? cssVar('--primary') : cssVar('--on-surface-variant'));
+      }
+      if (label) {
+        label.textContent = `t = ${t.toFixed(1)} min · ${inWindow ? 'Overhead Window (6–10 min)' : 'Out of Range'}`;
+      }
+      if (statusBox) {
+        if (inWindow) {
+          statusBox.innerHTML = `<strong>In Coverage Window (Minute ${t.toFixed(1)}):</strong> Elevation angle ~${elevDeg}° — NAST ground station in Nepal exchanges telemetry and photos before NepaliSat-1 races past the horizon.`;
+        } else {
+          statusBox.innerHTML = `<strong>Out of Line-of-Sight (Minute ${t.toFixed(1)}):</strong> Traveling at 7.67 km/s, NepaliSat-1 has dropped below Nepal’s horizon and will return after completing its ~90-minute orbit.`;
+        }
+      }
+    }
+
+    /* ============================================================
+       5. GRADE 9 STUDY NOTES & EXAM CHEAT SHEET
+       ============================================================ */
+    const STUDY_DEFINITIONS = [
+      {
+        id: 'def-satellite',
+        term: `Artificial Earth Satellite`,
+        badge: `Core Concept`,
+        text: `A human-made spacecraft placed into orbit around Earth, kept aloft by balancing its forward orbital speed with Earth’s gravitational pull. Used for telecommunication, weather forecasting, navigation (GPS), and scientific research.`
+      },
+      {
+        id: 'def-orbit',
+        term: `Orbit & Revolution Period`,
+        badge: `Mechanics`,
+        text: `An orbit is the curved path a satellite follows around Earth. The revolution period is the time taken to complete one full revolution—longer at higher altitudes because gravity is weaker.`
+      },
+      {
+        id: 'def-leo',
+        term: `LEO (Low Earth Orbit)`,
+        badge: `180–2,000 km`,
+        text: `Orbits close to Earth (180–2,000 km altitude) with fast revolution periods (~90 minutes) and very low signal delay. Ideal for Earth observation and nanosatellites like NepaliSat-1 (400 km).`
+      },
+      {
+        id: 'def-meo',
+        term: `MEO (Medium Earth Orbit)`,
+        badge: `2,000–35,786 km`,
+        text: `Orbits between LEO and GEO (2,000–35,786 km altitude), providing wider ground coverage than LEO with moderate delay. Primary home of navigation systems such as GPS at 20,200 km.`
+      },
+      {
+        id: 'def-geo',
+        term: `GEO (Geostationary Orbit)`,
+        badge: `35,786 km Equator`,
+        text: `A circular orbit 35,786 km directly above Earth’s equator with a 24-hour revolution period matching Earth’s rotation, so the satellite appears stationary in the sky. Three GEO satellites cover almost the entire globe.`
+      },
+      {
+        id: 'def-microwave',
+        term: `Microwave Signals`,
+        badge: `1–30 GHz`,
+        text: `High-frequency electromagnetic waves used in satellite communication because they penetrate Earth’s ionosphere (unlike lower-frequency radio waves), travel line-of-sight, and carry high data bandwidth.`
+      },
+      {
+        id: 'def-uplink-downlink',
+        term: `Uplink & Downlink`,
+        badge: `Signal Path`,
+        text: `Uplink is the microwave signal sent from an Earth ground station up to a satellite (higher frequency, e.g., 6 GHz). Downlink is the amplified signal sent back from the satellite to Earth receivers (lower frequency, e.g., 4 GHz).`
+      },
+      {
+        id: 'def-transponder',
+        term: `Satellite Transponder`,
+        badge: `Hardware`,
+        text: `An onboard electronic device that receives the weak uplink signal, amplifies it, shifts its frequency downward to avoid self-interference, and retransmits it as the downlink.`
+      },
+      {
+        id: 'def-gps',
+        term: `GPS (Global Positioning System)`,
+        badge: `24 Sats · 20,200 km`,
+        text: `A satellite navigation system using 24 satellites orbiting at 20,200 km (MEO) with a 12-hour revolution period to determine exact 3D location and time anywhere on Earth.`
+      },
+      {
+        id: 'def-trilateration',
+        term: `Trilateration & 4-Satellite Rule`,
+        badge: `Navigation Math`,
+        text: `Calculating position from distances (d = c × Δt) to multiple satellites. At least 4 satellites are needed in practice so the receiver can solve latitude, longitude, altitude, and its own clock error.`
+      },
+      {
+        id: 'def-sputnik',
+        term: `Sputnik-1`,
+        badge: `Oct 4, 1957`,
+        text: `The world’s first artificial Earth satellite, launched by the Soviet Union (USSR) on October 4, 1957. It weighed 83.6 kg and broadcast radio beep pulses from LEO, inaugurating the Space Age.`
+      },
+      {
+        id: 'def-nepalisat',
+        term: `NepaliSat-1`,
+        badge: `April 18, 2019`,
+        text: `Nepal’s first satellite, launched April 18, 2019. A 1.33 kg cubical nanosatellite (1U CubeSat) orbiting at 400 km altitude with a 90-minute revolution period and 6–10 minutes of coverage per pass over Nepal.`
+      }
+    ];
+
+    function renderStudyDefinitions() {
+      const grid = document.getElementById('definitions-grid');
+      if (!grid) return;
+      grid.innerHTML = STUDY_DEFINITIONS.map((item) => {
+        const checked = appState.copiedNotes.includes(item.id);
+        return `
+          <article class="note-card ${checked ? 'is-copied-notebook' : ''}" id="card-${item.id}">
+            <div>
+              <div class="note-card-head">
+                <h4 style="margin: 0; font-size: 1.05rem; color: var(--on-surface);">${item.term}</h4>
+                <span class="badge">${item.badge}</span>
+              </div>
+              <p style="margin-top: var(--space-sm); font-size: 0.92rem;">${item.text}</p>
+            </div>
+            <div class="note-card-actions">
+              <label class="notebook-check-label">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleNoteCopied('${item.id}', this.checked)">
+                <span>In notebook</span>
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copySingleNote('${item.id}', this)">Copy Note</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      updateNotebookProgressText();
+    }
+
+    function updateNotebookProgressText() {
+      const el = document.getElementById('notebook-progress-text');
+      if (el) {
+        el.textContent = `${appState.copiedNotes.length} / ${STUDY_DEFINITIONS.length} notes copied`;
+      }
+    }
+
+    function toggleNoteCopied(id, isChecked) {
+      const set = new Set(appState.copiedNotes);
+      if (isChecked) set.add(id);
+      else set.delete(id);
+      appState.copiedNotes = Array.from(set);
+      const card = document.getElementById(`card-${id}`);
+      if (card) card.classList.toggle('is-copied-notebook', isChecked);
+      updateNotebookProgressText();
+      saveState();
+    }
+
+    async function writeClipboardText(text, statusEl, buttonEl) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (buttonEl) {
+          const orig = buttonEl.textContent;
+          buttonEl.textContent = 'Copied!';
+          setTimeout(() => { buttonEl.textContent = orig; }, 1600);
+        }
+        if (statusEl) {
+          statusEl.textContent = 'Copied to clipboard — ready to paste into your notebook.';
+          setTimeout(() => { statusEl.textContent = ''; }, 3000);
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Use Download .TXT Sheet if clipboard access is blocked.';
+        }
+      }
+    }
+
+    function copySingleNote(id, btn) {
+      const item = STUDY_DEFINITIONS.find((d) => d.id === id);
+      if (!item) return;
+      const text = `${item.term} (${item.badge}): ${item.text}`;
+      if (!appState.copiedNotes.includes(id)) {
+        toggleNoteCopied(id, true);
+        const cb = document.querySelector(`#card-${id} input[type="checkbox"]`);
+        if (cb) cb.checked = true;
+      }
+      writeClipboardText(text, document.getElementById('notes-copy-status'), btn);
+    }
+
+    function buildFullStudyNotesText() {
+      const lines = [
+        `GRADE 9 ICT — SATELLITE TELECOMMUNICATION & GPS STUDY NOTES`,
+        `===========================================================`,
+        ``,
+        `A. ESSENTIAL DEFINITIONS`,
+        ...STUDY_DEFINITIONS.map((d, i) => `${i + 1}. ${d.term} [${d.badge}]: ${d.text}`),
+        ``,
+        `B. KEY FORMULAS & CONSTANTS`,
+        `- Speed of light (c) = 3 x 10^8 m/s (300,000 km/s); Earth radius (R_E) = 6,371 km`,
+        `- Signal Distance (GPS): d = c x delta_t (at 20,200 km, one-way time = 67.3 ms)`,
+        `- Round-Trip Signal Delay: t_RT = (2 x h) / c (at GEO 35,786 km, t_RT = 239 ms)`,
+        `- Circular Orbital Speed: v = sqrt(mu / (R_E + h))`,
+        `- Revolution Period: T = 2 * pi * sqrt((R_E + h)^3 / mu)`,
+        ``,
+        `C. ORBITAL HEIGHT COMPARISON`,
+        `- LEO (Low Earth Orbit): 180 - 2,000 km | Period: ~88 - 127 min (~90 min at 400 km) | Uses: Earth imaging, nanosatellites (NepaliSat-1, ISS, Sputnik-1)`,
+        `- MEO (Medium Earth Orbit): 2,000 - 35,786 km | Period: ~2 - 24 hr (12 hr at 20,200 km) | Uses: Navigation & timing (GPS 24 satellites)`,
+        `- GEO (Geostationary Orbit): 35,786 km above equator | Period: 24 hr (matches Earth) | Uses: TV broadcast, weather, telecom (3 sats cover globe)`,
+        ``,
+        `D. UPLINK & DOWNLINK MICROWAVES`,
+        `- Microwaves (1-30 GHz) penetrate Earth's ionosphere and carry high bandwidth.`,
+        `- Uplink (ground -> satellite) uses a higher frequency (e.g., 6 GHz); satellite transponder amplifies & shifts down to a lower Downlink frequency (e.g., 4 GHz) to prevent interference and save satellite power.`,
+        ``,
+        `E. KEY SATELLITE MILESTONES`,
+        `- Sputnik-1: Launched October 4, 1957 (USSR); 83.6 kg; world's first artificial Earth satellite.`,
+        `- GPS: 24 satellites at 20,200 km (MEO), 12-hour revolution period, minimum 4 satellites needed for position + clock fix.`,
+        `- NepaliSat-1: Launched April 18, 2019; 1.33 kg cubical nanosatellite; 400 km altitude; 90-minute revolution; 6-10 min coverage over Nepal.`
+      ];
+      return lines.join('\n');
+    }
+
+    function copyAllStudyNotes() {
+      const text = buildFullStudyNotesText();
+      writeClipboardText(text, document.getElementById('notes-copy-status'), null);
+    }
+
+    function copySectionText(section, btn) {
+      let text = '';
+      if (section === 'formulas') {
+        text = [
+          `GRADE 9 ICT — SATELLITE FORMULAS`,
+          `1. GPS Signal Distance: d = c x delta_t (c = 3 x 10^8 m/s)`,
+          `2. Round-Trip Signal Delay: t_RT = (2 x h) / c`,
+          `3. Orbital Speed: v = sqrt(mu / (R_E + h))`,
+          `4. Revolution Period: T = 2*pi * sqrt((R_E + h)^3 / mu)`
+        ].join('\n');
+      } else if (section === 'orbits') {
+        text = [
+          `ORBITAL COMPARISON (LEO vs MEO vs GEO)`,
+          `- LEO: 180-2,000 km | ~90 min period | Small footprint | Ex: NepaliSat-1 (400 km), Sputnik-1`,
+          `- MEO: 2,000-35,786 km | 12 hr at 20,200 km | Medium footprint | Ex: GPS (24 sats)`,
+          `- GEO: 35,786 km above equator | 24 hr period | Fixed sky position | Ex: Weather & DTH TV`
+        ].join('\n');
+      } else {
+        text = [
+          `KEY SATELLITE MILESTONES`,
+          `- Sputnik-1: Oct 4, 1957 (USSR), 83.6 kg, first artificial satellite.`,
+          `- GPS: 24 satellites at 20,200 km (MEO), 12-hour revolution period, 4 satellites required.`,
+          `- NepaliSat-1: April 18, 2019, 1.33 kg cubical nanosatellite, 400 km altitude, 90-min period, 6-10 min Nepal coverage.`
+        ].join('\n');
+      }
+      writeClipboardText(text, document.getElementById('notes-copy-status'), btn);
+    }
+
+    function downloadStudyNotes() {
+      const content = buildFullStudyNotesText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'grade9_ict_satellite_study_notes.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'grade9_ict_satellite_study_notes.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      const statusEl = document.getElementById('notes-copy-status');
+      if (statusEl) {
+        statusEl.textContent = 'Study notes downloaded as grade9_ict_satellite_study_notes.txt';
+        setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      }
+    }
+
+    /* ============================================================
+       6. GRADE 9 ICT PRACTICE QUIZ
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        prompt: `1. What is the altitude range of Low Earth Orbit (LEO)?`,
+        options: [`180 – 2,000 km`, `2,000 – 20,200 km`, `20,200 – 35,786 km`, `Exactly 35,786 km`],
+        correct: 0,
+        explanation: `LEO spans 180–2,000 km above Earth’s surface, where satellites orbit in roughly 90–120 minutes.`
+      },
+      {
+        id: 'q2',
+        prompt: `2. Why must a geostationary satellite (GEO) orbit at 35,786 km directly above the equator?`,
+        options: [
+          `To avoid Earth’s gravity completely`,
+          `Its 24-hour orbital period matches Earth’s rotation, keeping it fixed over one spot`,
+          `To pass over Nepal for 6–10 minutes per orbit`,
+          `Because microwaves cannot travel farther than 35,786 km`
+        ],
+        correct: 1,
+        explanation: `At 35,786 km above the equator, orbital period equals Earth’s rotation (~24 hours), so the satellite hovers over a fixed ground dish.`
+      },
+      {
+        id: 'q3',
+        prompt: `3. Why do telecommunication satellites use microwave signals instead of standard low-frequency radio waves?`,
+        options: [
+          `Microwaves travel faster than light`,
+          `Microwaves pass straight through the ionosphere and carry high bandwidth`,
+          `Microwaves bounce cleanly off the ionosphere back to Earth`,
+          `Microwaves require no antenna`
+        ],
+        correct: 1,
+        explanation: `Low-frequency radio waves reflect off the ionosphere, whereas high-frequency microwaves penetrate the ionosphere to reach space.`
+      },
+      {
+        id: 'q4',
+        prompt: `4. How does a satellite transponder prevent the outgoing downlink from interfering with the incoming uplink?`,
+        options: [
+          `It shuts off the ground station`,
+          `It amplifies the signal and shifts it to a lower downlink frequency`,
+          `It uses sound waves for the downlink`,
+          `It stores data for 12 hours before transmitting`
+        ],
+        correct: 1,
+        explanation: `The transponder amplifies the weak uplink and converts it to a lower downlink frequency (e.g., 6 GHz up → 4 GHz down).`
+      },
+      {
+        id: 'q5',
+        prompt: `5. What are the constellation size, altitude, and revolution period of the GPS system?`,
+        options: [
+          `3 satellites at 35,786 km, 24-hour period`,
+          `12 satellites at 400 km, 90-minute period`,
+          `24 satellites at 20,200 km (MEO), 12-hour period`,
+          `4 satellites at 2,000 km, 6-hour period`
+        ],
+        correct: 2,
+        explanation: `GPS operates 24 satellites in Medium Earth Orbit at 20,200 km altitude with a 12-hour revolution period.`
+      },
+      {
+        id: 'q6',
+        prompt: `6. Why does a GPS receiver need signals from at least 4 satellites instead of 3?`,
+        options: [
+          `One satellite always fails in rain`,
+          `To solve the receiver’s own clock error alongside 3D position (x, y, z)`,
+          `Each satellite only works during daytime`,
+          `To double the microwave frequency`
+        ],
+        correct: 1,
+        explanation: `Your phone does not contain an atomic clock. A 4th satellite eliminates the unknown receiver clock offset error.`
+      },
+      {
+        id: 'q7',
+        prompt: `7. When was Sputnik-1, the world’s first artificial Earth satellite, launched?`,
+        options: [`October 4, 1957`, `July 20, 1969`, `April 18, 2019`, `January 1, 1980`],
+        correct: 0,
+        explanation: `The Soviet Union launched Sputnik-1 on October 4, 1957, inaugurating the Space Age.`
+      },
+      {
+        id: 'q8',
+        prompt: `8. Which specifications accurately describe NepaliSat-1?`,
+        options: [
+          `Launched April 18, 2019 · 1.33 kg cubical nanosatellite · 400 km · 90-min orbit · 6–10 min over Nepal`,
+          `Launched Oct 4, 1957 · 83.6 kg sphere · 35,786 km GEO · 24-hour coverage`,
+          `Launched April 18, 2019 · 240 kg satellite · 20,200 km MEO · 12-hour orbit`,
+          `Launched May 2020 · 15 kg weather satellite · 35,786 km · fixed over Kathmandu`
+        ],
+        correct: 0,
+        explanation: `NepaliSat-1 (launched April 18, 2019) is a 1.33 kg 1U CubeSat orbiting at 400 km (LEO) every 90 minutes, passing over Nepal for 6–10 minutes.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      let score = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.correct;
+        if (isCorrect) score++;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (idx === q.correct) cls += ' is-correct';
+            else if (idx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+        }).join('');
+
+        const fbHtml = isAnswered
+          ? `<div class="quiz-feedback"><strong style="color: ${isCorrect ? 'var(--positive)' : 'var(--error)'};">${isCorrect ? 'Correct:' : 'Review:'}</strong> ${q.explanation}</div>`
+          : '';
+
+        return `
+          <div class="quiz-card">
+            <div style="font-weight: 600; color: var(--on-surface);">${q.prompt}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length} Answered Correctly`;
+    }
+
+    function answerQuiz(qid, idx) {
+      appState.quizAnswers[qid] = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Quiz';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Quiz';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    /* ============================================================
+       INITIALIZATION & STATE HYDRATION
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.altitudeKm === 'number') appState.altitudeKm = saved.altitudeKm;
+            if (saved.orbitScaleMode) appState.orbitScaleMode = saved.orbitScaleMode;
+            if (typeof saved.orbitSpeed === 'number') appState.orbitSpeed = saved.orbitSpeed;
+            if (typeof saved.orbitPlaying === 'boolean') appState.orbitPlaying = saved.orbitPlaying;
+            if (saved.signalBand) appState.signalBand = saved.signalBand;
+            if (saved.signalOrbit) appState.signalOrbit = saved.signalOrbit;
+            if (saved.signalWeather) appState.signalWeather = saved.signalWeather;
+            if (typeof saved.signalStage === 'number') appState.signalStage = saved.signalStage;
+            if (Array.isArray(saved.gpsSats) && saved.gpsSats.length === 4) appState.gpsSats = saved.gpsSats;
+            if (typeof saved.gpsClockBiasUs === 'number') appState.gpsClockBiasUs = saved.gpsClockBiasUs;
+            if (saved.gpsReceiver && typeof saved.gpsReceiver.x === 'number') appState.gpsReceiver = saved.gpsReceiver;
+            if (Array.isArray(saved.copiedNotes)) appState.copiedNotes = saved.copiedNotes;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        /* fallback to default initial state */
+      }
+
+      /* Hydrate controls */
+      const altSlider = document.getElementById('orbit-alt-slider');
+      const altInput = document.getElementById('orbit-alt-input');
+      if (altSlider) altSlider.value = appState.altitudeKm;
+      if (altInput) altInput.value = appState.altitudeKm;
+      setOrbitScaleMode(appState.orbitScaleMode);
+      setOrbitSpeed(appState.orbitSpeed);
+      const playBtn = document.getElementById('btn-orbit-play');
+      if (playBtn) playBtn.textContent = appState.orbitPlaying ? 'Pause' : 'Play';
+
+      buildAltitudeCurve();
+      updateOrbitUI();
+
+      updateSignalLabUI();
+      selectSignalStage(appState.signalStage);
+
+      const clockSlider = document.getElementById('gps-clock-slider');
+      if (clockSlider) clockSlider.value = appState.gpsClockBiasUs;
+      initGpsPointerEvents();
+      updateGpsUIAndDraw();
+
+      updateNepalPass(4.0);
+      renderStudyDefinitions();
+      renderQuiz();
+
+      cancelAnimationFrame(orbitAnimId);
+      lastFrameTime = performance.now();
+      orbitAnimId = requestAnimationFrame(drawOrbitCanvas);
+
+      window.addEventListener('resize', () => {
+        updateGpsUIAndDraw();
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
